@@ -1,4 +1,3 @@
-{"level":"info","time":"2021-12-12T09:14:34.245Z","msg":"skipping jaeger setup"}
 {
  "openapi":"3.0.3","info":{"title":"order","version":""},
  "paths":{
