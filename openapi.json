@@ -1,0 +1,47 @@
+{"level":"info","time":"2021-12-12T09:14:34.245Z","msg":"skipping jaeger setup"}
+{
+ "openapi":"3.0.3","info":{"title":"order","version":""},
+ "paths":{
+  "/hello":{
+   "get":{
+    "tags":["Greeting"],"summary":"Hello World","description":"Greeter says hello.",
+    "operationId":"HelloWorld",
+    "parameters":[
+     {"name":"name","in":"query","schema":{"type":"string","default":"World"}},
+     {
+      "name":"locale","in":"query","required":true,
+      "schema":{"enum":["en-US","ru-RU"],"type":"string"}
+     }
+    ],
+    "responses":{
+     "200":{
+      "description":"OK",
+      "content":{"application/json":{"schema":{"$ref":"#/components/schemas/UsecaseHelloOutput"}}}
+     },
+     "400":{
+      "description":"Bad Request",
+      "content":{"application/json":{"schema":{"$ref":"#/components/schemas/RestErrResponse"}}}
+     },
+     "500":{
+      "description":"Internal Server Error",
+      "content":{"application/json":{"schema":{"$ref":"#/components/schemas/RestErrResponse"}}}
+     }
+    }
+   }
+  }
+ },
+ "components":{
+  "schemas":{
+   "RestErrResponse":{
+    "type":"object",
+    "properties":{
+     "code":{"type":"integer","description":"Application-specific error code."},
+     "context":{"type":"object","additionalProperties":{},"description":"Application context."},
+     "error":{"type":"string","description":"Error message."},
+     "status":{"type":"string","description":"Status text."}
+    }
+   },
+   "UsecaseHelloOutput":{"type":"object","properties":{"message":{"type":"string"}}}
+  }
+ }
+}
